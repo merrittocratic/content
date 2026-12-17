@@ -1,0 +1,18 @@
+Warning: this sign-in can end at any time from now until 2026-12-14. Renewing it does not move that date. Run claude auth login now, or use claude setup-token for unattended jobs.
+
+repo: nba-props. Built 4 candidates (graphics/nba_ranges_release/).
+
+CHECK BEFORE PUBLISHING
+1. "It misses a player's points by 4.45 on average, which is 2.8% worse than the closing line" -- two different groups. 4.445 is every player-game played; +2.8% is only player-games that had a closing line (docs/eda_catalog.md F7). The same applies to "4.33 points, 1.1% worse" (lined player-games: 4.897 vs 4.843).
+2. "the average miss only improved from 4.470 to 4.444" -- numbers are real, but they come from the Bayesian box-score experiment (catalog Part O), not the model on the page. 4.444 is the evening-before report.
+
+UNVERIFIED (not charted)
+- unverified claim: "225,662 player-games" -- not found in the text artifacts searched (docs/project_summary.md gives 222,030 rows, possibly an older build).
+- unverified claim: the Shai Gilgeous-Alexander figures (20 to 45, 25 to 38, 31, 53%, line 31.1, seven books) -- no matching artifact found in nba-props. They do match graphics/nba_ranges_release/gilgeous_alexander_page.png, a capture of the page.
+
+SOURCES AND LIMITS
+- Candidate 1 and the learned-simulator and correlation figures in candidate 4 are typed in from docs/eda_catalog.md (F7, I5, L, N), not read from a CSV.
+- Candidates 2, 3 and the rest of 4 read CSVs in nba-props/data/tidy_long.
+- Candidate 4's trees row is the Bayesian run's version A (4.467 points); catalog I5/N quote 4.471 from another run.
+- Candidate 4 leaves out the neural network the draft mentions (different scoring footing).
+- F7 notes the game total and spread were blank after 2026-11-13 in the tip-off model's test run.
