@@ -4,7 +4,7 @@ repo: boxscore-prophet
 
 # May The Odds Be Ever In Your Favor.
 
-Three AFC teams are fighting for two wild-card spots, and all three lost on Sunday by a combined 73-26. The Steelers (8-6-1) hold the sixth seed, the Patriots (8-7) the seventh, and the Browns (8-7) are on the outside. Kansas City (10-5) is all but in, and Houston, the Jets and Las Vegas, all 6-9, need one of these three to lose out. The twist: all three are playing a backup quarterback. The teams that built these records are not the teams on the field now. Net EPA per play is how many points a play added or cost compared with an average play in the same spot, offense minus defense, and by that measure none of the three is good: Browns 17th, Steelers 18th, Patriots 21st.
+Three AFC teams are fighting for two wild-card spots, and all three lost on Sunday by a combined 73-26. The Steelers (8-6-1) hold the sixth seed, the Patriots (8-7) the seventh, and the Browns (8-7) are on the outside. Kansas City (10-5) is all but in, and Houston, the Jets and Las Vegas, all 6-9, need both New England and Cleveland to lose out, and then to win both of their own games. The twist: all three are playing a backup quarterback. The teams that built these records are not the teams on the field now. Net EPA per play is how many points a play added or cost compared with an average play in the same spot, offense minus defense, and by that measure none of the three is good: Browns 17th, Steelers 18th, Patriots 21st.
 
 [TABLE IMAGE: afc_wild_card_race.png]
 
