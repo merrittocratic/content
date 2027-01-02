@@ -1,0 +1,4 @@
+as_of,game_date,opponent,venue,reb_q10,reb_q25,reb_q50,reb_q75,reb_q90,chance_reb_10plus,chance_double_double
+2026-12-28,2026-12-30,Utah Jazz,away,8,9,12,15,19,0.7085,0.6815
+2026-12-28,2026-12-31,Phoenix Suns,away,8,9,12,15,19,0.728,0.6825
+2026-12-28,2027-01-02,Denver Nuggets,away,8,10,12,15,19,0.734,0.689

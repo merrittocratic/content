@@ -8,3 +8,4 @@ growth/outreach_log.md
 .env
 .env.*
 data/cfb_scheduling/raw/
+.venv-graphics/

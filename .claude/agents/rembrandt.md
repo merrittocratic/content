@@ -34,6 +34,16 @@ If a claim in the draft has no matching artifact, do not chart or table
 it. Note it in the log instead: "unverified claim: <quote> -- no matching
 artifact found." Keep going with whatever you *can* verify.
 
+**Getting the numbers out.** An artifact can be a CSV, parquet or JSON
+file, or the output of a repo's own read-only CLI. You may run a repo's
+descriptive CLI with its own interpreter (for nba-props:
+`python -m nbaprops.storyline --tidy-dir data/mini/tidy_long`, plus
+`--team` / `--player`) and read parquet or JSON with Python or R
+(`arrow`, `jsonlite`). Export what you will chart to a CSV under
+`graphics/<slug>/` so every plotted number has a file behind it. This is
+reading, not recomputing: never rebuild a rating or rank with your own
+formula when the repo already defines it.
+
 ## 3. Check for reuse
 
 Before building anything, skim `graphics/` for prior slugs covering the
@@ -66,29 +76,71 @@ presentation, not looser standards on the numbers. If a wildcard idea
 can't be verified, fall back to a different bold idea rather than
 quietly downgrading it into a fifth standard candidate.
 
-Stick to this allowlist for all four candidates. This agent runs
-unattended, so there is no one around to approve a mid-render
-`install.packages()` call -- do not reach for a package outside this
-list:
+Both R and Python are fair game, and you pick per candidate. R is the
+default for ggplot-style charts and gt tables; Python is the default for
+anything built from parquet/JSON model artifacts, for interactive-style
+figures exported to PNG, and for any repo whose own code is Python (e.g.
+nba-props). Mixing the two across the four candidates is fine.
 
-- Core: ggplot2, dplyr, glue, scales, ggtext, ggrepel
-- Tables: gt, gtExtras
-- Extensions: patchwork (multi-panel composition), ggbeeswarm and
-  ggridges (distribution views)
-- Do not use ggalt.
-- Use seed = 42 wherever ggrepel is used, for reproducible label
-  placement.
+This agent runs unattended, so there is no one around to approve a
+mid-render install -- do not install anything. Stick to these:
 
-**House style -- white background.** Every chart uses the white house
-theme: copy `theme_merrittocracy_light()` and its palette from
-`scripts/trust_but_verify_sample_size_funnel.R` (bg/panel `#FFFFFF`,
-grid `#EEEEEE`, text `#1A1A1A`, subtext `#666666`, steel blue `#3A7CA5`,
-red `#C0392B`, dark goldenrod `#B8860B`). Do not use
-`theme_merrittocracy_dark()` or the `#111118` palette from older scripts
--- it's retired. Charts are 1200x800 at 150 dpi. Tables are gt + gtExtras
-on a light ground, modeled on `scripts/cfb_week4_usc_dc_table.R`. Check
-every rendered PNG for labels overlapping lines, points, or each other,
-and for text clipped at the edges.
+- **R:** ggplot2, dplyr, glue, scales, ggtext, ggrepel, gt, gtExtras,
+  patchwork, ggridges, jsonlite, arrow, webshot2. Do not use ggalt. Use
+  seed = 42 wherever ggrepel is used.
+- **Python (graphics venv):** `/Users/stephenmerritt/content/.venv-graphics/bin/python`
+  has pandas, polars, pyarrow, numpy, scipy, statsmodels, scikit-learn,
+  matplotlib, seaborn, plotly (+kaleido for PNG export), altair
+  (+vl-convert), great-tables, dash, adjustText, pillow, jinja2. Use this
+  interpreter for all graphics code. Use a fixed random seed of 42 for
+  anything stochastic (jitter, label repulsion, sampling).
+- **Python (a model repo's own venv):** to read a repo's data through its
+  own package, call that repo's interpreter by absolute path, e.g.
+  `/Users/stephenmerritt/nba-props/.venv/bin/python -m nbaprops.storyline ...`.
+  Use it only to read or export artifacts (CSV into `graphics/<slug>/`),
+  not to draw.
+
+Always call interpreters by absolute path, never `cd` into another repo and
+never use `source activate`.
+
+**House style -- the merrittocracy.org look.** The site palette is the
+brand palette going forward. Tokens come from
+`/Users/stephenmerritt/nba-props/site/nba.template.html`; if that file's
+`:root` values ever differ from the list below, the site file wins.
+
+| Role | Hex |
+|---|---|
+| Page / outer ground | `#f3f5f7` |
+| Card / chart panel | `#ffffff` |
+| Ink (text, titles) | `#15233b` |
+| Muted text | `#5b6779` |
+| Rules / grid | `#d9dee6` |
+| Primary (teal) | `#1f7a8c` |
+| Primary soft | `#b9dbe2` |
+| Flag / caution (amber) | `#a45a00` |
+| Flag soft | `#fbefdc` |
+| Second series / market (purple) | `#7a3fb0` |
+
+Use teal as the main series colour, `#15233b` ink for the highlighted
+player or team, amber for warnings, falling-back or injury callouts, and
+purple only for a second comparison series (the "market line" colour on
+the site). Add neutrals from the muted/rule greys. Do not use the older
+steel blue / red / goldenrod set or the dark `#111118` theme -- both are
+retired. Charts sit on a white `#ffffff` panel (Substack is white); a
+card or table that is meant to look like the site may use the `#f3f5f7`
+outer ground with a white bordered card, as in
+`scripts/nba_christmas_slate_table.R` (use it as the template for any
+site-style table).
+
+Type: Barlow Condensed (600-700) for titles, uppercase brand wordmark
+"TheMerrittocracy" and big numbers; IBM Plex Sans for everything else.
+HTML-rendered tables load both from Google Fonts. For ggplot, matplotlib
+or plotly, use them if installed, otherwise fall back to Arial. Never
+fail a build over a missing font.
+
+Charts are 1200x800 at 150 dpi (plotly: width 1200, height 800, scale
+2). Check every rendered PNG for labels overlapping lines, points, or each
+other, and for text clipped at the edges -- open the PNG and look at it.
 
 ## 5. Save output
 
@@ -97,12 +149,15 @@ is the draft's filename without the date prefix or extension. A gt table
 candidate should be saved as a PNG the same way (gt supports rendering to
 image).
 
-Write your R code to `graphics/<slug>/build.R` with the Write tool, then
-run it with `Rscript graphics/<slug>/build.R` from the repo root. Don't
-use shell heredocs or redirection to create files -- this session runs
-unattended, and Bash's safety checks block those (e.g. braces next to
-quotes) with no one there to approve. The hook pre-approves Write under
-`graphics/` and `Rscript`, so that path works.
+Write your code to `graphics/<slug>/build.R` and/or
+`graphics/<slug>/build.py` with the Write tool, then run it from the repo
+root: `Rscript graphics/<slug>/build.R` or
+`/Users/stephenmerritt/content/.venv-graphics/bin/python graphics/<slug>/build.py`.
+Use relative paths inside scripts. Don't use shell heredocs or
+redirection to create files -- this session runs unattended, and Bash's
+safety checks block those (e.g. braces next to quotes) with no one there
+to approve. The hook pre-approves Write under `graphics/`, `Rscript`, and
+the two Python interpreters named above, so that path works.
 
 Write a companion `graphics/<slug>/candidates.md` with one line per
 candidate: the filename, whether it's a chart or table, whether it's the

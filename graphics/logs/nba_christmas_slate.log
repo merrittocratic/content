@@ -1,0 +1,9 @@
+repo: nba-props (from frontmatter). Artifacts: storyline CLI functions (teams.csv, players.csv, head_to_head.csv) and data/mini/site_build/forecast.parquet (forecast_dec25.csv), all exported under graphics/nba_christmas_slate/.
+Verified against artifacts: records, net rating and ranks, 10.7 and 3.2/3.3 gaps, Houston 1st offense, head-to-head scores (76ers-Celtics 123-101, Rockets-Wolves 117-107, Thunder-Wolves 113-106, Nuggets-Warriors 134-114 / 142-117), season ppg, Dec. 25 forecast medians and ranges.
+Note: draft says Mavericks-Lakers gap is 3.2; artifact gives 3.25 (shown as 3.3 in the table, from unrounded values). Check rounding.
+unverified claim: "Kyrie Irving out with a knee through at least Dec. 26" / Dallas 13-7 with him, 4-4 without -- not charted, not checked.
+unverified claim: all "last season" ranks/win rates (Thunder 78%, Knicks 65%, Memphis 24th last year) -- no last-season artifact pulled, so not charted; slate_table.png already uses them.
+unverified claim: "Boston already beat San Antonio 94-84 on Dec. 11" -- not charted.
+Table subtitle note: "Why it came up" text in candidate_1 is paraphrased from the draft, not from an artifact.
+Also: LeBron James appears on the 76ers in the data, consistent with the draft.
+Reuse: no earlier slug covers this angle (nba_ranges_release charted model calibration, not slate quality).

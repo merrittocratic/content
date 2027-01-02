@@ -1,0 +1,1 @@
+No candidates built. The draft's claims (team EPA ranks, standings, QB ranks, spreads, sack rates) have no stored artifact in boxscore-prophet. See graphics/logs/afc_wild_card_backup_qbs.log for the claim-by-claim list and what I need: a CSV export of the nflverse tables behind the draft.

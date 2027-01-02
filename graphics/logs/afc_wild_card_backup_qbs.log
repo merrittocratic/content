@@ -1,0 +1,15 @@
+repo: boxscore-prophet (from frontmatter). No graphics built -- nothing in the draft traces to a stored artifact.
+
+Checked: output/ (10b-10g CSVs, 10f eval ledger, 10c ledgers), data/*.rds (qb_outcomes etc.), R/10f_weekly_eval.R.
+The repo holds fantasy-model artifacts only. It has no file for team EPA, standings, spreads/totals, QB ranks (ANY/A, CPOE, Y/A), sack rates or tiebreaks. Per R/10f_weekly_eval.R, 2026 actuals are pulled live from nflreadr and never saved.
+
+unverified claim: "Browns 17th, Steelers 18th, Patriots 21st" in net EPA per play -- no matching artifact found.
+unverified claim: "8-6-1 / 8-7 / 8-7" records, seeds, tiebreaks, "combined 73-26" -- no matching artifact found (standings not stored).
+unverified claim: "Rodgers 29th of 40 in ANY/A", "34th in yards per attempt (6.21)", "Maye 2nd of 40 in Y/A (8.44)", "DeVito 36th of 40 in ANY/A", "Sanders 2nd of 38 in CPOE" -- no matching artifact found.
+unverified claim: Patriots with Maye 5-4, 23.4 ppg, 10th in EPA; with DeVito 3-3, 17.2, 26th -- no matching artifact found.
+unverified claim: Steelers 18.8 ppg (27th), 14% touchdown-drive rate, 44% red-zone TD rate -- no matching artifact found.
+unverified claim: Browns sack rate allowed 9.1%, 2nd of 16 on 3rd down, 27% fourth-down go rate -- no matching artifact found.
+unverified claim: spreads (PIT -1.5 at TEN, DEN -3 at NE, CLE -4.5 vs IND) and totals -- only a 2026 w16 game slate exists (10b_game_slate), not Week 17 lines.
+unverified claim: "since Week 10, Steelers players have produced 2 startable fantasy weeks in 85 graded player-weeks, the fewest of any team, when the model's chances added up to about 13" -- no graded per-player-week file is stored. The 10c ledgers have PIT rows for w10-w16 (84, 21, 44, 85, 153, 86, 52 rows, with multiple rows per week so it is unclear which are the graded 85). p_start_recal sums are 15.58, 2.53, 4.09, 7.69, 15.22, 9.62 and 6.75, which do not obviously reproduce "about 13". Rebuilding it needs a live nflreadr pull and my own join, which would be recomputation, so I left it out.
+
+Needs Steve's input: either dump the nflverse team/QB tables used for the draft to a CSV (for example under boxscore-prophet/output/ or content/graphics/afc_wild_card_backup_qbs/) so I can chart them, or confirm I may export from nflreadr via the repo's own R/10f_weekly_eval.R path. The table placeholder afc_wild_card_race.png is also not backed by any file I can find.
